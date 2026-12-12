@@ -1,0 +1,135 @@
+/* ===== Maskot Ciko: tombol, menu, tur panduan, dan chat ===== */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.chat[hidden], .tour[hidden] { display: none; }
+
+/* --- Tombol maskot (kanan bawah) --- */
+.ciko { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 45; display: flex; flex-direction: column; align-items: flex-end; gap: .8rem; }
+body.chat-open .ciko { visibility: hidden; }
+.ciko-fab { position: relative; width: 92px; padding: 0 0 12px; border: 0; background: none; display: grid; justify-items: center; }
+.ciko-avatar { width: 84px; height: 84px; border-radius: 50%; background: #fff; border: 4px solid var(--teal-d); display: grid; place-items: center; box-shadow: 0 12px 28px rgba(11, 74, 80, .3); overflow: hidden; transition: transform .2s, box-shadow .2s; }
+.ciko-fab:hover .ciko-avatar { transform: scale(1.06); box-shadow: 0 16px 34px rgba(11, 74, 80, .36); }
+.ciko-avatar .ciko-svg { width: 86%; height: 86%; animation: ciko-bob 4s ease-in-out infinite; }
+.ciko-name { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); background: #fff; border: 2px solid var(--ink); border-radius: 999px; padding: 0 .8rem; font-weight: 800; font-size: .88rem; line-height: 1.45; letter-spacing: -.01em; }
+.ciko-fab:focus-visible { outline: 0; }
+.ciko-fab:focus-visible .ciko-avatar { outline: 4px solid var(--ink); outline-offset: 3px; }
+
+.ciko-svg .ciko-arm { transform-origin: 100px 68px; animation: ciko-wave 3.2s ease-in-out infinite; }
+.ciko-svg .ciko-eyes { transform-box: fill-box; transform-origin: center; animation: ciko-blink 5s infinite; }
+.ciko-svg .ciko-bulb { animation: ciko-glow 2.4s ease-in-out infinite; }
+@keyframes ciko-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes ciko-wave { 0%, 55%, 100% { transform: rotate(0); } 62% { transform: rotate(-16deg); } 72% { transform: rotate(8deg); } 82% { transform: rotate(-14deg); } 92% { transform: rotate(0); } }
+@keyframes ciko-blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.1); } }
+@keyframes ciko-glow { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
+
+/* --- Menu: Lihat Panduan dan Tanya Ciko --- */
+.ciko-menu { display: flex; flex-direction: column; align-items: flex-end; gap: .6rem; visibility: hidden; opacity: 0; transform: translateY(8px) scale(.96); transform-origin: bottom right; transition: opacity .18s, transform .18s, visibility .18s; }
+.ciko.open .ciko-menu { visibility: visible; opacity: 1; transform: none; }
+.ciko-opt { position: relative; display: inline-flex; align-items: center; gap: .6rem; background: #fff; border: 2px solid #8a9d9f; border-radius: 22px; padding: .72rem 1.2rem; font-weight: 800; font-size: 1.05rem; color: var(--ink); white-space: nowrap; box-shadow: 0 8px 22px rgba(27, 42, 46, .14); transition: background .15s, border-color .15s; }
+.ciko-opt .icon { color: var(--teal-d); }
+.ciko-opt:hover { background: var(--t-teal); border-color: var(--teal); }
+.ciko-opt:focus-visible { outline: 4px solid var(--ink); outline-offset: 2px; }
+.ciko-opt:last-child::after { content: ''; position: absolute; bottom: -8px; right: 38px; width: 14px; height: 14px; background: #fff; border-right: 2px solid #8a9d9f; border-bottom: 2px solid #8a9d9f; transform: rotate(45deg); border-bottom-right-radius: 3px; transition: background .15s, border-color .15s; }
+.ciko-opt:last-child:hover::after { background: var(--t-teal); border-color: var(--teal); }
+
+/* --- Saran singkat di atas Ciko --- */
+.ciko-hint { position: relative; width: min(290px, calc(100vw - 2rem)); background: #fff; border-radius: 18px; box-shadow: 0 12px 32px rgba(11, 36, 40, .22); animation: hint-in .35s ease-out; }
+.ciko-hint[hidden] { display: none; }
+.ciko-hint::after { content: ''; position: absolute; bottom: -7px; right: 40px; width: 16px; height: 16px; background: #fff; transform: rotate(45deg); border-radius: 0 0 4px 0; }
+.ciko-hint-go { display: block; width: 100%; text-align: left; border: 0; background: none; padding: 1rem 2.4rem 1rem 1.2rem; font-size: 1.05rem; line-height: 1.45; font-weight: 500; color: var(--ink); border-radius: 18px; }
+.ciko-hint-go b { color: var(--teal); font-weight: 800; }
+.ciko-hint-go:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.ciko-hint-x { position: absolute; top: .45rem; right: .45rem; width: 28px; height: 28px; border-radius: 50%; border: 0; background: none; color: var(--muted); display: grid; place-items: center; }
+.ciko-hint-x:hover { background: var(--t-teal); color: var(--teal-d); }
+body.chat-open .ciko-hint { display: none; }
+@keyframes hint-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* --- Tur panduan --- */
+.tour { position: fixed; inset: 0; z-index: 90; }
+.tour-shield { position: absolute; inset: 0; }
+.tour-spot { position: fixed; pointer-events: none; border-radius: 22px; box-shadow: 0 0 0 4px #ffe14d, 0 0 0 9999px rgba(8, 28, 32, .66); }
+.tour-spot.moving { transition: left .3s ease, top .3s ease, width .3s ease, height .3s ease; }
+.tour-pop { position: fixed; width: min(430px, calc(100vw - 24px)); background: #fff; border: 2px solid var(--ink); border-radius: 26px; padding: 1.3rem 1.5rem 1.1rem; box-shadow: 0 22px 54px rgba(0, 0, 0, .4); outline: 0; }
+.tour-arrow { position: absolute; left: calc(var(--arrow-x, 50%) - 10px); width: 20px; height: 20px; background: #fff; border: 2px solid var(--ink); transform: rotate(45deg); display: none; }
+.tour-pop[data-side='bottom'] .tour-arrow { display: block; top: -11px; border-right: 0; border-bottom: 0; border-top-left-radius: 4px; }
+.tour-pop[data-side='top'] .tour-arrow { display: block; bottom: -11px; border-left: 0; border-top: 0; border-bottom-right-radius: 4px; }
+.tour-body { display: grid; grid-template-columns: 76px 1fr; gap: 1.1rem; align-items: start; }
+.tour-avatar { margin-top: .4rem; }
+.tour-count { font-size: .88rem; font-weight: 700; color: var(--muted); }
+.tour-copy h2 { margin-top: .2rem; font-size: 1.7rem; font-weight: 800; letter-spacing: -.035em; }
+.tour-text { margin-top: .6rem; color: var(--muted); font-size: 1.02rem; line-height: 1.6; }
+.tour-actions { margin-top: 1.1rem; display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; }
+.tour-actions .btn { padding: .7rem 1.3rem; }
+.tour-actions .btn-ghost { order: 0; }
+.tour-actions [hidden] { display: none; }
+.tour-skip { margin-left: auto; display: inline-flex; align-items: center; gap: .4rem; border: 0; background: none; font-weight: 700; padding: .5rem .4rem; }
+.tour-skip span { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 2px; }
+.tour-skip:hover { color: var(--teal); }
+.tour-dots { margin-top: 1rem; display: flex; gap: .45rem; }
+.tour-dots i { width: 10px; height: 10px; border-radius: 999px; background: #c4d1d2; transition: width .25s, background .25s; }
+.tour-dots i.on { width: 32px; background: var(--teal-d); }
+
+/* --- Chat: Tanya Ciko --- */
+.chat { position: fixed; z-index: 60; right: 1rem; bottom: 1rem; width: min(440px, calc(100vw - 2rem)); height: min(720px, calc(100dvh - 2rem)); display: flex; flex-direction: column; background: #fff; border: 2px solid var(--ink); border-radius: 28px; box-shadow: 0 26px 64px rgba(11, 36, 40, .38); overflow: hidden; animation: chat-in .25s ease-out; }
+@keyframes chat-in { from { opacity: 0; transform: translateY(16px) scale(.98); } to { opacity: 1; transform: none; } }
+.chat-head { display: flex; align-items: center; gap: .8rem; padding: .9rem 1rem .9rem 1.1rem; border-bottom: 1px solid var(--line); }
+.chat-head-av { flex: none; width: 50px; height: 50px; border-radius: 50%; background: var(--t-teal); display: grid; place-items: center; }
+.chat-head-text { flex: 1; min-width: 0; }
+.chat-head h2 { font-size: 1.35rem; font-weight: 800; }
+.chat-head p { color: var(--muted); font-size: .92rem; margin-top: .15rem; }
+.chat-close { flex: none; width: 42px; height: 42px; border-radius: 50%; border: 0; background: var(--t-teal); color: var(--teal-d); display: grid; place-items: center; }
+.chat-close:hover { background: #cfe7e5; }
+
+.chat-log { position: relative; flex: 1; overflow-y: auto; padding: 1rem; display: grid; align-content: start; gap: .9rem; scroll-behavior: smooth; }
+.msg.user { justify-self: end; max-width: 85%; }
+.bubble-user { background: var(--teal-d); color: #fff; border: 2px solid var(--ink); border-radius: 22px 22px 6px 22px; padding: .6rem 1.1rem; font-weight: 700; overflow-wrap: anywhere; white-space: pre-wrap; }
+.msg.bot { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: .6rem; align-items: start; }
+.msg-av { margin-top: .2rem; }
+.card-answer { border: 2px solid var(--ink); border-radius: 22px 22px 22px 6px; background: #fff; overflow: hidden; }
+.bubble-text { padding: .9rem 1.1rem; line-height: 1.55; }
+.bubble-text p + p { margin-top: .6rem; }
+.bubble-link { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: .6rem; padding: .8rem 1.1rem; border: 0; border-top: 2px solid var(--ink); background: #fff; font-weight: 800; text-align: left; transition: background .15s; }
+.bubble-link:hover { background: var(--t-teal); }
+.bubble-link .icon { flex: none; }
+.chat-hits { margin: .8rem 0 0; display: grid; gap: .7rem; }
+.chat-hits li { display: grid; gap: .15rem; padding-top: .7rem; border-top: 1px solid var(--line); }
+.chat-hits li:first-child { border-top: 0; padding-top: 0; }
+.chat-hits b { color: var(--amber); }
+.chat-hits span { color: var(--muted); font-size: .94rem; }
+.chat-hits .chat-check { color: var(--ink); display: flex; gap: .35rem; align-items: flex-start; }
+.chat-hits .chat-check .icon { color: var(--green); flex: none; margin-top: .2rem; }
+
+.chat-chips { padding-left: 0; }
+.chat-chips-label { font-weight: 800; font-size: .95rem; margin-bottom: .55rem; }
+.chat-chips-row { display: flex; flex-wrap: wrap; gap: .5rem; }
+.chip-q { background: #fff; border: 2px solid var(--teal-d); color: var(--teal-d); border-radius: 999px; padding: .5rem 1rem; font-weight: 700; text-align: left; transition: background .15s; }
+.chip-q:hover { background: var(--t-teal); }
+
+.typing-dots { display: inline-flex; gap: .3rem; align-items: center; height: 34px; padding: 0 .9rem; border: 2px solid var(--ink); border-radius: 22px 22px 22px 6px; }
+.typing-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); animation: typing 1s infinite ease-in-out; }
+.typing-dots i:nth-child(2) { animation-delay: .15s; } .typing-dots i:nth-child(3) { animation-delay: .3s; }
+@keyframes typing { 0%, 70%, 100% { transform: translateY(0); opacity: .5; } 35% { transform: translateY(-4px); opacity: 1; } }
+
+.chat-form { display: flex; align-items: flex-end; gap: .6rem; padding: .8rem 1rem .5rem; border-top: 1px solid var(--line); }
+.chat-form textarea { flex: 1; min-width: 0; resize: none; font: inherit; color: var(--ink); border: 2px solid var(--ink); border-radius: 26px; padding: .75rem 1.1rem; line-height: 1.4; max-height: 120px; background: #fff; }
+.chat-form textarea::placeholder { color: #5c7276; }
+.chat-form textarea:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+.chat-send { flex: none; display: inline-flex; align-items: center; gap: .45rem; border: 0; border-radius: 999px; padding: .8rem 1.2rem; background: var(--teal); color: #fff; font-weight: 800; transition: background .15s; }
+.chat-send:hover:not(:disabled) { background: var(--teal-d); }
+.chat-send:disabled { background: #8db8b5; cursor: not-allowed; }
+.chat-note { padding: 0 1.1rem .8rem; font-size: .78rem; color: var(--muted); line-height: 1.4; }
+
+/* --- Responsif --- */
+@media (max-width: 640px) {
+  .ciko { right: .75rem; bottom: .75rem; }
+  .ciko-fab { width: 76px; }
+  .ciko-avatar { width: 68px; height: 68px; border-width: 3px; }
+  .ciko-opt:last-child::after { right: 31px; }
+  .ciko-hint::after { right: 32px; }
+  .ciko-hint-go { font-size: 1rem; }
+  .chat { right: 0; bottom: 0; width: 100vw; height: 100dvh; border-radius: 0; border-width: 0; }
+  .tour-body { grid-template-columns: 1fr; }
+  .tour-avatar { display: none; }
+  .tour-copy h2 { font-size: 1.45rem; }
+  .tour-actions { gap: .4rem; }
+  .tour-actions .btn { padding: .65rem 1rem; }
+}

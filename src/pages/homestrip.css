@@ -1,0 +1,18 @@
+/* ===== Beranda: status keluarga dan tips harian ===== */
+.hs2 { display: grid; grid-template-columns: 1.3fr 1fr; gap: 1.1rem; margin-top: 1rem; position: relative; z-index: 1; }
+.hs2-card { background: #fff; border: 1px solid var(--line); border-radius: 26px; padding: 1.2rem 1.4rem; box-shadow: 0 6px 24px rgba(15, 92, 99, .06); }
+.hs2-tip { background: var(--t-amber); border-color: #ecd3ae; }
+.hs2-head { display: flex; align-items: center; gap: .7rem; margin-bottom: .9rem; }
+.hs2-head h2 { font-size: 1.05rem; font-weight: 800; letter-spacing: -.02em; }
+.hs2-ico { width: 38px; height: 38px; border-radius: 12px; background: var(--t-teal); color: var(--teal); display: grid; place-items: center; flex: none; }
+.hs2-ico.amber { background: #fff; color: var(--amber); }
+.hs2-link { margin-left: auto; display: inline-flex; align-items: center; gap: .3rem; font-weight: 700; font-size: .88rem; color: var(--teal); }
+.hs2-link:hover { text-decoration: underline; }
+.hs2-members { display: flex; flex-wrap: wrap; gap: .7rem; }
+.hs2-members li { display: flex; align-items: center; gap: .7rem; background: var(--bg); border: 1px solid var(--line); border-radius: 18px; padding: .55rem .9rem .55rem .6rem; }
+.hs2-members b { display: block; line-height: 1.2; }
+.hs2-members small { display: flex; align-items: center; gap: .35rem; color: var(--muted); font-size: .8rem; }
+.hs2-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+.hs2-empty { color: var(--muted); font-size: .92rem; }
+.hs2-tip p { font-weight: 700; font-size: 1.02rem; line-height: 1.45; color: #5a3410; }
+@media (max-width: 860px) { .hs2 { grid-template-columns: 1fr; } }

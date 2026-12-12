@@ -1,0 +1,764 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0F5C63" />
+    <title>Dokumentasi Proposal Lengkap - JEDA</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/docs/docs.css" />
+  </head>
+  <body>
+    <main class="wrap">
+      <header class="doc-head">
+        <p class="doc-kicker">Proposal Penyisihan · National UI/UX Design Competition IGNITE 2026 · Tema: Smart Interface for Intelligent Systems</p>
+        <h1>JEDA: Antarmuka Cerdas Penjaga Keluarga dari Penipuan Suara dan Video Palsu Buatan AI</h1>
+        <p class="doc-lead">
+          Disusun oleh <strong>Tim gabut aja (Yanuar Faturrahman)</strong> — Politeknik Negeri Subang, 2026.
+          Dokumen ini memuat keseluruhan isi proposal perancangan UI/UX JEDA secara lengkap (Bab I–V, Tabel 1–19, grafik data Gambar 3–9, serta Daftar Pustaka).
+        </p>
+        <nav class="doc-links" aria-label="Tautan dokumen desain">
+          <a href="/index.html">Buka prototipe interaktif</a>
+          <span aria-hidden="true">·</span>
+          <span class="cur">Dokumentasi proposal</span>
+          <span aria-hidden="true">·</span>
+          <a href="/docs/user-flow.html">User flow</a>
+          <span aria-hidden="true">·</span>
+          <a href="/docs/wireframe.html">Wireframe</a>
+        </nav>
+      </header>
+
+      <div class="doc-layout">
+        <aside class="toc" aria-label="Daftar isi proposal">
+          <h3>Daftar Isi</h3>
+          <ol>
+            <li><a href="#ringkasan">Kata Pengantar &amp; Ringkasan</a></li>
+            <li><a href="#bab1">Bab I · Pendahuluan</a></li>
+            <li><a href="#bab2">Bab II · Target Pengguna &amp; Solusi</a></li>
+            <li><a href="#bab3">Bab III · Teknologi &amp; Penerapan AI</a></li>
+            <li><a href="#bab4-1">Bab IV · 4.1 Design Thinking</a></li>
+            <li><a href="#bab4-2">4.2 Empathize (Riset n=17)</a></li>
+            <li><a href="#bab4-2-6">4.2.6 Data Sekunder &amp; Grafik</a></li>
+            <li><a href="#bab4-2-7">4.2.7 Audit Kompetitor &amp; Pustaka</a></li>
+            <li><a href="#bab4-3">4.3 Define &amp; Journey Map</a></li>
+            <li><a href="#bab4-4">4.4 Ideate &amp; Prioritas Fitur</a></li>
+            <li><a href="#bab4-5">4.5 Prototype, Design System &amp; Nielsen</a></li>
+            <li><a href="#bab4-6">4.6 Test &amp; 4.7 Rencana Lanjutan</a></li>
+            <li><a href="#bab5">Bab V · Penutup</a></li>
+            <li><a href="#pustaka">Daftar Pustaka</a></li>
+          </ol>
+        </aside>
+
+        <div class="prop-body">
+          <!-- Kata Pengantar & Ringkasan -->
+          <section class="prop-sec" id="ringkasan">
+            <h2>Kata Pengantar &amp; Ringkasan Karya</h2>
+            <p>
+              Proposal rancangan UI/UX berjudul <em>“JEDA: Antarmuka Cerdas Penjaga Keluarga dari Penipuan Suara dan Video Palsu Buatan AI”</em> disusun untuk memenuhi persyaratan babak penyisihan National UI/UX Design Competition IGNITE 2026 (Society Informatic Kabinet Resonansi, Universitas Al Azhar Indonesia) dengan tema <em>Smart Interface for Intelligent Systems</em>.
+            </p>
+            <p>
+              <strong>Ringkasan:</strong> JEDA adalah rancangan aplikasi seluler yang membantu keluarga, terutama orang tua, menghadapi penipuan yang memakai suara atau video tiruan buatan AI, misalnya telepon dari “anak” yang mengaku kecelakaan dan meminta transfer sekarang juga. JEDA tidak berlomba mendeteksi deepfake. JEDA mengembalikan waktu berpikir kepada manusia lewat tiga pendekatan: (1) <strong>memperlambat pengguna</strong> lewat antarmuka yang tenang, (2) <strong>memverifikasi orangnya melalui jalur lain</strong>, bukan menilai suaranya, dan (3) <strong>menempatkan AI sebagai penjelas tanda bahaya</strong>, bukan hakim yang memvonis.
+            </p>
+          </section>
+
+          <!-- BAB I -->
+          <section class="prop-sec" id="bab1">
+            <h2>Bab I · Pendahuluan</h2>
+
+            <h3>1.1 Latar Belakang</h3>
+            <p>
+              Percepatan layanan digital di Indonesia diikuti oleh meningkatnya penipuan daring. Indonesia Anti-Scam Centre (IASC) milik OJK mencatat <strong>637.055 laporan penipuan</strong> secara nasional sejak November 2024 hingga Juni 2026, dan Jawa Barat menjadi provinsi dengan laporan tertinggi, yaitu <strong>131.445 laporan</strong> (JPNN, 2026). Hingga 14 Januari 2026 saja, kerugian yang dilaporkan melalui IASC mencapai <strong>Rp9,1 triliun</strong> dari 432.637 laporan (Kontan, 2026). Survei <em>State of Scams in Indonesia 2026</em> dari Global Anti-Scam Alliance terhadap 1.160 orang dewasa memperkirakan kerugian penipuan digital mencapai <strong>Rp104,3 triliun</strong> dalam setahun, dengan 70 persen responden pernah menemukan atau mengalami penipuan (Fortune Indonesia, 2026).
+            </p>
+            <p>
+              Salah satu modus yang banyak dilaporkan adalah <em>fake call</em>, yaitu pelaku yang mengaku sebagai pihak tertentu. IASC mencatat <strong>47.269 laporan</strong> untuk modus ini (Katadata, 2026). Kemajuan AI membuat modus tersebut semakin meyakinkan karena suara seseorang dapat ditiru dari sampel yang pendek. Survei McAfee (2023) terhadap sekitar 7.000 orang di beberapa negara menemukan bahwa satu dari empat responden pernah mengalami, atau mengenal orang yang mengalami, penipuan dengan suara tiruan AI, dan <strong>70 persen tidak yakin mampu membedakan suara tiruan dari suara asli</strong>. Pesan tiruan yang menyatakan pengirimnya mengalami kecelakaan atau perampokan termasuk yang paling mungkin ditanggapi korban (McAfee, 2023).
+            </p>
+            <p>
+              Pengamatan penting dari kasus semacam ini adalah bahwa korban umumnya tidak tertipu karena kurang cerdas, melainkan karena <strong>panik dan dikejar waktu</strong>. Penipu sengaja menciptakan urgensi, seperti “transfer sekarang” atau “jangan telepon siapa-siapa”, agar korban tidak sempat berpikir. Aplikasi pengaman panggilan dan pemblokir nomor umumnya berfokus pada pengenalan nomor atau konten yang mencurigakan, sedangkan momen saat pengguna sudah terhubung dengan penelepon dan sedang panik belum menjadi pusat perancangan antarmuka. Audit kompetitor pada Play Store dan App Store (Subbab 4.2.7) digunakan untuk menguji pengamatan awal ini. Selain itu, kecepatan pelaporan menentukan: dana korban yang berhasil diamankan IASC sebesar <strong>Rp674,1 miliar</strong>, atau sekitar <strong>7 persen</strong> dari total kerugian yang dilaporkan (Detik Finance, 2026b). Pendekatan ini selaras dengan tema <em>Smart Interface for Intelligent Systems</em>: sistem cerdas yang disalahgunakan penipu dilawan dengan antarmuka cerdas yang menyederhanakan AI agar mudah dipahami semua usia.
+            </p>
+
+            <h3>1.2 Rumusan Masalah</h3>
+            <ol>
+              <li>Bagaimana merancang antarmuka yang membantu pengguna, khususnya orang tua, tetap tenang dan berhenti sejenak saat menerima permintaan transfer mendesak dari suara atau video yang diduga tiruan AI?</li>
+              <li>Bagaimana merancang mekanisme verifikasi yang tidak bergantung pada kemampuan pengguna membedakan suara asli dan palsu?</li>
+              <li>Bagaimana AI dapat dirancang sebagai penjelas tanda bahaya dengan bahasa awam tanpa memvonis, sehingga keputusan akhir tetap berada di tangan manusia?</li>
+              <li>Bagaimana menguji bahwa rancangan mudah dipakai lintas usia pada kondisi yang mensimulasikan tekanan, tanpa melibatkan korban penipuan yang sesungguhnya?</li>
+            </ol>
+
+            <h3>1.3 Tujuan dan Manfaat</h3>
+            <h4>1.3.1 Tujuan</h4>
+            <p><strong>Tujuan umum:</strong> menghasilkan rancangan UI/UX aplikasi JEDA yang membantu keluarga Indonesia menghadapi penipuan suara dan video palsu buatan AI melalui antarmuka yang menenangkan, mudah dipahami, dan menuntun pada verifikasi yang aman.</p>
+            <p><strong>Tujuan khusus:</strong></p>
+            <ol>
+              <li>Merancang Mode Tenang (tombol JEDA) yang memperlambat pengguna dan memandu tiga langkah sederhana.</li>
+              <li>Merancang Sandi Keluarga dan Verifikasi Silang sebagai verifikasi utama yang tidak bergantung pada analisis suara.</li>
+              <li>Merancang Penjelas Risiko berbasis AI yang menjelaskan tanda bahaya per poin dengan bahasa awam.</li>
+              <li>Merancang alur Lapor Satu Ketukan dan panduan “sudah terlanjur transfer” untuk mempercepat pelaporan.</li>
+              <li>Menyusun prototipe interaktif dan rencana uji kebergunaan berbasis skenario simulasi yang etis.</li>
+            </ol>
+
+            <h4>1.3.2 Manfaat</h4>
+            <ul>
+              <li><strong>Bagi pengguna utama (orang tua dan lansia):</strong> memiliki satu tombol yang dapat ditekan saat panik, instruksi satu langkah pada satu waktu, dan rasa aman saat menerima permintaan mendesak.</li>
+              <li><strong>Bagi keluarga pendamping:</strong> dapat menyiapkan perlindungan dari jarak jauh, menerima tantangan verifikasi, dan lebih tenang karena keluarga memiliki prosedur yang disepakati bersama.</li>
+              <li><strong>Bagi lembaga dan ekosistem pelaporan:</strong> laporan yang lebih cepat dan lengkap dapat membantu penindakan, sejalan dengan kanal resmi seperti IASC.</li>
+              <li><strong>Bagi pengembangan desain:</strong> contoh penerapan prinsip interaksi manusia dan AI, yaitu AI yang transparan, tidak memvonis, dan mengembalikan kendali kepada pengguna (Amershi dkk., 2019).</li>
+            </ul>
+            <p>
+              <em>Dampak yang diharapkan</em> adalah berkurangnya keputusan transfer yang terburu-buru, meningkatnya kebiasaan memverifikasi lewat jalur lain, dan lebih cepatnya laporan masuk. Dampak ini merupakan target rancangan yang diuji melalui prototipe, bukan klaim hasil.
+            </p>
+          </section>
+
+          <!-- BAB II -->
+          <section class="prop-sec" id="bab2">
+            <h2>Bab II · Target Pengguna dan Solusi</h2>
+
+            <h3>2.1 Target Pengguna</h3>
+            <p>Pengguna JEDA dibagi menjadi tiga kelompok. Untuk kompetisi ini perancangan difokuskan pada dua persona agar tajam dan terarah.</p>
+
+            <div class="tbl-wrap">
+              <table class="ptbl">
+                <caption>Tabel 1. Kelompok Target Pengguna</caption>
+                <thead><tr><th>Kelompok</th><th>Karakteristik</th><th>Kebutuhan</th></tr></thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Utama:</strong> orang tua dan lansia (&plusmn; 50 tahun ke atas)</td>
+                    <td>Sering menjadi sasaran “mama minta pulsa”, “anak kecelakaan”, atau “polisi/bank menelepon”. Literasi digital terbatas, mudah panik, ingin membantu keluarga.</td>
+                    <td>Tombol sederhana, instruksi satu langkah, teks besar, suara pemandu.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Pendamping:</strong> anak dan cucu dewasa (&plusmn; 20–45 tahun)</td>
+                    <td>Menyiapkan JEDA di ponsel orang tua, mengatur Sandi Keluarga, dan memantau dari jauh.</td>
+                    <td>Pengaturan cepat, notifikasi tantangan, rasa tenang bahwa keluarga terlindungi.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Tambahan:</strong> pekerja, pemilik UMKM, pengguna umum</td>
+                    <td>Rentan terhadap “atasan palsu” atau permintaan transfer mendadak, atau ingin memeriksa pesan mencurigakan.</td>
+                    <td>Pemeriksaan pesan yang cepat dan penjelasan yang mudah dipahami.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h4>2.1.1 Proto-persona</h4>
+            <p>Persona di bawah ini berstatus proto-persona, yaitu disusun dari asumsi dan data sekunder, lalu diuji dengan hasil kuesioner primer pada Subbab 4.2 (menguatkan masalah Ibu Rina serta merevisi satu asumsi tentang Ibu Rina dan satu asumsi tentang Dimas).</p>
+
+            <div class="tbl-wrap">
+              <table class="ptbl">
+                <caption>Tabel 2. Proto-persona JEDA</caption>
+                <thead><tr><th>Aspek</th><th>Ibu Rina, 58 tahun (pengguna utama)</th><th>Dimas, 28 tahun (pendamping)</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Latar</strong></td><td>Ibu rumah tangga dan pedagang kecil. Memakai ponsel Android untuk WhatsApp, panggilan video, dan mobile banking dasar.</td><td>Pekerja kantoran yang merantau, orang tuanya tinggal di kampung halaman.</td></tr>
+                  <tr><td><strong>Tujuan</strong></td><td>Tetap bisa membantu anak tanpa takut tertipu.</td><td>Memastikan orang tua aman tanpa harus selalu bisa dihubungi.</td></tr>
+                  <tr><td><strong>Hambatan</strong></td><td>Mudah panik jika anak disebut dalam bahaya. Teks kecil dan menu bertingkat membingungkan. Percaya diri berlebihan bahwa penipu mudah dikenali. Belum punya Sandi Keluarga.</td><td>Tidak selalu bisa mengangkat telepon. Belum sempat menyepakati Sandi Keluarga dan melatih orang tua. Cemas.</td></tr>
+                  <tr><td><strong>Kebutuhan</strong></td><td>Satu tombol besar, satu aksi per layar, suara pemandu, dan peringatan yang jelas saat ada panggilan mencurigakan.</td><td>Atur Sandi Keluarga dari jauh, terima tantangan verifikasi, dan peran Pendamping.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>2.2 Solusi: Konsep JEDA</h3>
+            <p>Konsep JEDA bertumpu pada tiga pendekatan desain:</p>
+            <ol>
+              <li><strong>Perlambat.</strong> Antarmuka sengaja dibuat tenang dan melambat saat pengguna panik, lewat warna lembut, animasi napas, dan hitung mundur 60 detik.</li>
+              <li><strong>Verifikasi lewat jalur lain.</strong> Orangnya dicek melalui saluran yang berbeda dari panggilan yang sedang berlangsung, bukan dengan menilai suaranya.</li>
+              <li><strong>AI sebagai penjelas, bukan hakim.</strong> AI tidak mengatakan “ini palsu”, tetapi “ada tiga tanda yang patut dicurigai, ini cara memeriksanya”.</li>
+            </ol>
+
+            <h4>2.2.1 Prinsip Desain</h4>
+            <ul>
+              <li>Satu aksi utama per layar, tanpa menu dan iklan yang mengalihkan perhatian.</li>
+              <li>Tipografi besar dan kontras tinggi, mengacu pada pedoman aksesibilitas WCAG 2.2 (W3C, 2023).</li>
+              <li>Bahasa awam dan kalimat pendek yang menenangkan, misalnya “Tenang. Belum perlu transfer apa pun.”</li>
+              <li>Status tidak hanya dibedakan lewat warna, tetapi juga ikon dan teks.</li>
+              <li>Kontrol tetap pada pengguna: AI memberi penjelasan, manusia memutuskan (Nielsen, 1994; Amershi dkk., 2019).</li>
+            </ul>
+
+            <h4>2.2.2 Alur Utama (Gambar 1)</h4>
+            <p>
+              Skenario inti: Ibu Rina menerima telepon dari “anaknya” yang meminta uang mendesak → menekan tombol besar <strong>JEDA</strong> → masuk <strong>Mode Tenang</strong> (hitung mundur 60 detik) → memandu tiga langkah: (a) tutup/tahan telepon, (b) tanyakan Sandi Keluarga, (c) hubungi anak lewat kanal lain → muncul salah satu dari tiga status hasil (Tabel 3) → jika mencurigakan, tersedia <strong>Lapor Satu Ketukan</strong>. Diagram lengkap tersedia di <a href="/docs/user-flow.html#uf-b">Halaman User Flow (Alur B)</a>.
+            </p>
+
+            <div class="tbl-wrap">
+              <table class="ptbl">
+                <caption>Tabel 3. Tiga Status Hasil Verifikasi</caption>
+                <thead><tr><th>Status</th><th>Pesan kepada pengguna</th><th>Tindakan yang ditawarkan</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="badge ok">Terverifikasi</span></td><td>“Orang ini sudah dipastikan lewat jalur lain.”</td><td>Lanjutkan dengan hati-hati, tetap periksa nominal dan rekening.</td></tr>
+                  <tr><td><span class="badge bad">Tidak terverifikasi</span></td><td>“Orang ini tidak lolos pemeriksaan. Jangan transfer.”</td><td>Tombol Lapor Satu Ketukan dan panduan langkah berikutnya.</td></tr>
+                  <tr><td><span class="badge warn">Belum bisa dipastikan</span></td><td>“Belum bisa dipastikan. Jangan transfer dulu.”</td><td>Ulangi verifikasi silang atau hubungi anggota keluarga lain.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h4>2.2.3 Struktur Navigasi</h4>
+            <div class="tbl-wrap">
+              <table class="ptbl">
+                <caption>Tabel 4. Menu Utama JEDA</caption>
+                <thead><tr><th>Menu</th><th>Isi</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Beranda</strong></td><td>Tombol JEDA besar di layar utama, status keluarga (siapa saja yang terhubung), dan satu tips harian singkat.</td></tr>
+                  <tr><td><strong>Keluarga</strong></td><td>Daftar anggota keluarga atau orang tepercaya, pengaturan Sandi Keluarga, kontak darurat, dan peran masing-masing.</td></tr>
+                  <tr><td><strong>Verifikasi</strong></td><td>Tantangan sandi, panggil balik tepercaya, dan pengiriman tantangan ke kontak asli lewat kanal lain.</td></tr>
+                  <tr><td><strong>Cek Pesan</strong></td><td>Tempel atau bagikan pesan atau tangkapan layar mencurigakan, lalu AI menjelaskan tanda bahayanya.</td></tr>
+                  <tr><td><strong>Pusat Bantuan</strong> (label di bilah navigasi: Bantuan)</td><td>Lapor satu ketukan, panduan “sudah terlanjur transfer”, dan edukasi singkat.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h4>2.2.4 Fitur Utama</h4>
+            <ol type="a">
+              <li><strong>Tombol JEDA (Mode Tenang):</strong> layar anti-panik dengan tipografi besar, kontras tinggi, animasi napas, dan hitung mundur 60 detik.</li>
+              <li><strong>Sandi Keluarga Dinamis:</strong> pertanyaan/kata rahasia keluarga (misalnya “nama kucing pertama kita”), dirotasi berkala tiap 6–12 bulan.</li>
+              <li><strong>Verifikasi Silang (out-of-band):</strong> notifikasi tantangan ke ponsel anggota keluarga asli lewat kanal terpisah yang menembus mode senyap.</li>
+              <li><strong>Penjelas Risiko (AI):</strong> mengenali pola tekanan waktu, transfer ke rekening baru, larangan menghubungi orang lain, klaim darurat, serta permintaan kode/pulsa dengan bahasa awam.</li>
+              <li><strong>Mode Lansia dan Pendamping:</strong> teks dan tombol ekstra besar, suara pemandu, serta pengaturan dari jauh oleh anak/Pendamping.</li>
+              <li><strong>Lapor Satu Ketukan:</strong> ringkasan bukti tersusun otomatis menuju Indonesia Anti-Scam Centre (<code>iasc.ojk.go.id</code>, kerja sama OJK dan Bareskrim Polri sejak Januari 2026).</li>
+              <li><strong>Latihan Simulasi (“Uji Kewaspadaan”):</strong> latihan aman berupa skenario telepon/pesan palsu agar keluarga terbiasa sebelum kejadian sungguhan.</li>
+            </ol>
+          </section>
+
+          <!-- BAB III -->
+          <section class="prop-sec" id="bab3">
+            <h2>Bab III · Gambaran Teknologi dan Penerapan AI</h2>
+
+            <h3>3.1 Prinsip: AI sebagai Penjelas, Bukan Hakim</h3>
+            <p>
+              JEDA memakai AI secara terbatas dan terarah. AI tidak diminta menentukan apakah sebuah suara atau video palsu, melainkan membantu pengguna memahami mengapa sebuah situasi patut dicurigai dan apa yang dapat diperiksa berikutnya (Amershi dkk., 2019).
+            </p>
+
+            <h3>3.2 Peran AI dalam JEDA</h3>
+            <div class="tbl-wrap">
+              <table class="ptbl">
+                <caption>Tabel 5. Fungsi AI dalam JEDA</caption>
+                <thead><tr><th>Fungsi</th><th>Masukan</th><th>Keluaran</th><th>Kontrol pengguna</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Penjelas Risiko</strong></td><td>Teks pesan atau transkrip yang ditempel pengguna</td><td>Daftar tanda bahaya, bahasa awam, dan cara memeriksa</td><td>Pengguna memilih menganalisis dan memutuskan sendiri</td></tr>
+                  <tr><td><strong>Penyederhanaan bahasa</strong></td><td>Penjelasan sistem</td><td>Bahasa sangat sederhana untuk Mode Lansia</td><td>Pengguna atau Pendamping memilih mode</td></tr>
+                  <tr><td><strong>Ringkasan bukti</strong></td><td>Teks permintaan dan data waktu serta nomor</td><td>Ringkasan siap lapor</td><td>Pengguna meninjau sebelum mengirim</td></tr>
+                  <tr><td><strong>Skenario latihan</strong></td><td>Pilihan jenis penipuan</td><td>Naskah simulasi telepon palsu</td><td>Pengguna memulai dan menghentikan simulasi</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>3.3 Alur Kerja Penjelas Risiko</h3>
+            <ol>
+              <li>Pengguna menempelkan atau membagikan pesan mencurigakan.</li>
+              <li>Aplikasi meminta persetujuan eksplisit sebelum pesan dianalisis.</li>
+              <li>Data sensitif seperti nomor rekening dan kode OTP disamarkan sebelum diproses.</li>
+              <li>Model bahasa menganalisis pola: tekanan waktu, rekening tujuan baru, larangan menghubungi pihak lain, klaim darurat, nomor atau identitas baru, permintaan data pribadi/kode, serta permintaan pulsa atau hadiah.</li>
+              <li>Hasil ditampilkan sebagai penjelasan per tanda bahaya beserta cara pemeriksaan, dengan keterangan bahwa ini bukan vonis.</li>
+              <li>Jika bukti tidak cukup, sistem menyatakan “Belum bisa dipastikan, jangan transfer dulu”, bukan menebak.</li>
+            </ol>
+
+            <h3>3.4 Yang Tidak Diklaim</h3>
+            <p>
+              JEDA tidak menjanjikan dapat mendeteksi semua suara atau video deepfake. Verifikasi utama memakai Sandi Keluarga dan kanal lain, bukan analisis suara, sehingga rancangan tetap bekerja walaupun teknologi tiruan suara makin canggih.
+            </p>
+
+            <h3>3.5 Gambaran Arsitektur Konseptual</h3>
+            <ul>
+              <li><strong>Aplikasi seluler</strong> untuk pengguna utama dan Pendamping, dengan prioritas pada Android.</li>
+              <li><strong>Layanan sinkronisasi keluarga dan notifikasi</strong> untuk tantangan Verifikasi Silang melalui notifikasi <em>push</em> prioritas.</li>
+              <li><strong>Penyimpanan Sandi Keluarga terenkripsi di perangkat</strong>; jawaban baru ditampilkan setelah pengguna bertanya kepada penelepon.</li>
+              <li><strong>Layanan model bahasa melalui API</strong> untuk Penjelas Risiko dengan instruksi terstruktur yang melarang kata “pasti penipuan” atau skor pasti.</li>
+            </ul>
+
+            <h3>3.6 Etika, Privasi, dan Keterbatasan</h3>
+            <p>Mengacu pada prinsip UU Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi: persetujuan eksplisit, data seminimal mungkin, dan hak pengguna menghapus data. JEDA tidak merekam maupun menyadap percakapan telepon.</p>
+
+            <div class="tbl-wrap">
+              <table class="ptbl">
+                <caption>Tabel 6. Risiko dan Mitigasi</caption>
+                <thead><tr><th>Risiko</th><th>Mitigasi dalam rancangan</th></tr></thead>
+                <tbody>
+                  <tr><td>Rasa aman palsu (menganggap JEDA pasti benar)</td><td>AI tidak memvonis, ada status “Belum bisa dipastikan”, dan pesan bawaan selalu “jangan transfer dulu”.</td></tr>
+                  <tr><td>Salah analisis AI</td><td>Penjelasan per poin dengan alasan, keputusan akhir di pengguna, dan kemudahan memberi umpan balik.</td></tr>
+                  <tr><td>Kebocoran data sensitif</td><td>Persetujuan sebelum analisis, penyamaran data, penyimpanan Sandi Keluarga di perangkat.</td></tr>
+                  <tr><td>Sandi Keluarga diketahui pelaku</td><td>Rotasi berkala (6–12 bulan) dan pilihan beberapa pertanyaan cadangan.</td></tr>
+                  <tr><td>Pengujian pada kondisi panik tidak etis jika memakai korban asli</td><td>Pengujian memakai skenario simulasi dengan persetujuan peserta.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- BAB IV: 4.1 -->
+          <section class="prop-sec" id="bab4-1">
+            <h2>Bab IV · Perancangan dan Pengembangan Prototipe</h2>
+            <h3>4.1 Pendekatan Design Thinking</h3>
+            <p>Perancangan mengikuti lima tahap <em>Design Thinking</em>: <em>Empathize</em>, <em>Define</em>, <em>Ideate</em>, <em>Prototype</em>, dan <em>Test</em> (Brown, 2008; Hasso Plattner Institute of Design, 2010).</p>
+
+            <div class="tbl-wrap">
+              <table class="ptbl">
+                <caption>Tabel 7. Status Pengerjaan</caption>
+                <thead><tr><th>Tahap</th><th>Capaian</th><th>Berikutnya</th></tr></thead>
+                <tbody>
+                  <tr><td>Riset singkat</td><td>Data sekunder (statistik penipuan &amp; literasi digital resmi), audit kompetitor Play Store &amp; App Store, tinjauan pustaka, dan kuesioner primer 17 responden (Subbab 4.2).</td><td>Wawancara mendalam, terutama dengan responden berusia 50 tahun ke atas.</td></tr>
+                  <tr><td>Persona</td><td>Proto-persona Ibu Rina dan Dimas, sudah diuji dengan kuesioner dan direvisi pada hambatan keduanya.</td><td>Persona final dan kutipan responden setelah wawancara lanjutan.</td></tr>
+                  <tr><td>User flow dan IA</td><td>Alur inti “telepon mencurigakan → JEDA → verifikasi → lapor”, struktur lima menu, dan peta halaman.</td><td>Finalisasi prioritas fitur dan urutan layar.</td></tr>
+                  <tr><td>Low fidelity</td><td>Wireframe grayscale 11 layar: Beranda, Keluarga, Verifikasi, Cek Pesan, Pusat Bantuan, Mode Tenang, Langkah 2 dan 3, hasil verifikasi, hasil Cek Pesan, dan Lapor Satu Ketukan (Gambar 12).</td><td>Penyesuaian dengan temuan responden.</td></tr>
+                  <tr><td>Interactive prototype</td><td>Klik-through dasar dari wireframe di Figma, serta prototipe web interaktif (Subbab 4.5.3).</td><td>Finalisasi alur setelah sintesis.</td></tr>
+                  <tr><td>High fidelity dan design system</td><td>Fondasi palet warna menenangkan, tipografi besar, komponen tombol, standar kontras, area sentuh, dan suara pemandu.</td><td>Penyempurnaan visual.</td></tr>
+                  <tr><td>Testing</td><td>Skenario tugas dan rencana tes tersusun.</td><td>Pelaksanaan setelah prototipe jadi dan responden tersedia.</td></tr>
+                  <tr><td>Handoff</td><td>Struktur halaman dan penamaan layer.</td><td>Dilengkapi setelah desain final.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- 4.2 Empathize -->
+          <section class="prop-sec" id="bab4-2">
+            <h3>4.2 Empathize (Memahami Pengguna)</h3>
+            <p>
+              Riset primer berupa kuesioner terbuka daring yang diisi <strong>17 responden</strong> pada 6–7 Desember 2026: <strong>7 orang tua (OT1–OT7, 41,2%)</strong> dan <strong>10 anak muda (AM1–AM10, 58,8%)</strong> (Gambar 2). Jawaban AM9 pada pertanyaan 8–10 memuat kalimat khas asisten AI sehingga dikecualikan dari analisis pertanyaan tersebut.
+            </p>
+
+            <div class="tbl-wrap">
+              <table class="ptbl">
+                <caption>Tabel 8. Profil Responden Kuesioner (n = 17)</caption>
+                <thead><tr><th>Kelompok</th><th>Jumlah</th><th>Profil</th></tr></thead>
+                <tbody>
+                  <tr><td>Orang tua (OT1–OT7)</td><td>7</td><td>Usia 29–56 tahun (OT5 tidak menyebut usia); sopir angkutan barang, pengawas lapangan, guru, ibu rumah tangga (3). Dua responden berusia 50+ (OT1 56 th, OT7 50 th). WhatsApp dipakai 6 dari 7 responden.</td></tr>
+                  <tr><td>Anak muda (AM1–AM10)</td><td>10</td><td>Usia 18–20 tahun (6 menyebut usia); 7 mahasiswa, 1 siswa SMA kelas 12 (AM10), 1 bekerja (AM9). Lima tinggal bersama orang tua, dua terpisah (AM6 sering komunikasi, AM8 1–2×/bulan).</td></tr>
+                  <tr><td>Total</td><td>17</td><td>Seluruh jawaban dikumpulkan daring pada 6–7 Desember 2026.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="tbl-wrap">
+              <table class="ptbl">
+                <caption>Tabel 9. Hasil Analisis Kuesioner Kelompok Orang Tua (n = 7)</caption>
+                <thead><tr><th>Pertanyaan</th><th>Temuan</th><th>Makna bagi rancangan</th></tr></thead>
+                <tbody>
+                  <tr><td>1. Profil</td><td>Usia 29–56 tahun; dua responden berusia 50+ (OT1, OT7).</td><td>Persona 58 tahun masih di atas rentang sampel; wawancara lansia lanjutan tetap diperlukan.</td></tr>
+                  <tr><td>2. Kebiasaan ponsel</td><td>WhatsApp dipakai 6/7 responden (OT2–OT5, OT7, OT1); juga IG, FB, YouTube, mobile banking/e-wallet (OT6, OT7).</td><td>WhatsApp adalah kanal akrab untuk Verifikasi Silang; risiko transaksi ponsel nyata.</td></tr>
+                  <tr><td>3. Pemahaman AI</td><td>OT3: program perintah; OT5: meniru berpikir manusia; OT2: mirip asli, kaku; OT6: tanda dari tautan/logat daerah.</td><td>Penjelasan AI harus berbahasa awam tanpa mengandaikan pengetahuan teknis.</td></tr>
+                  <tr><td>4. Pengalaman penipuan</td><td>Seluruh responden terpapar penipuan: OT1 tertipu pinjaman, OT2 &amp; OT6 ditelepon mengaku polisi, OT4 hampir tertipu suara mirip teman, OT7 penipuan jual beli.</td><td>Modus mengaku orang dikenal/aparat dialami 4/7 responden; skenario inti berdasar pengalaman nyata.</td></tr>
+                  <tr><td>5. Reaksi telepon darurat</td><td>OT1 pernah transfer Rp100.000 ke suara mirip temannya sebelum menolak saat diminta lagi; 5 responden berusaha tenang dan mengecek detail/keluarga.</td><td>Transfer pertama terjadi sebelum sempat berpikir → JEDA harus hadir sebelum transfer.</td></tr>
+                  <tr><td>6. Memastikan identitas</td><td>Menanyakan hal pribadi (OT2, OT5, OT6) atau menelepon balik nomor asli (OT1, OT4, OT7).</td><td>Sandi Keluarga dan Verifikasi Silang melanjutkan kebiasaan alami yang sudah ada.</td></tr>
+                  <tr><td>7. Pendapat sandi keluarga</td><td>OT2 &amp; OT6 sudah memakai; OT5 &amp; OT7 mendukung; OT1 &amp; OT4 salah memaknai “rahasia” sebagai ketertutupan keluarga.</td><td>Dukungan 4/7; onboarding perlu menyebut “kesepakatan keluarga” disertai contoh.</td></tr>
+                  <tr><td>8. Hubungan &amp; privasi</td><td>OT5: “HP saya adalah privasi saya”; OT6 sarankan sandi pada aplikasi keuangan.</td><td>Fitur Pendamping harus berbasis izin dan tidak menampilkan isi pesan.</td></tr>
+                  <tr><td>9. Aplikasi diharapkan</td><td>OT3 harap detektor asli/AI, OT6 harap blokir otomatis ala Getcontact, OT5 harap ringan di Android biasa.</td><td>Bahasa antarmuka harus jelas bahwa JEDA melengkapi aplikasi pengenal nomor dan ringan di Android menengah-bawah.</td></tr>
+                  <tr><td>10. Kesediaan berlatih</td><td>OT3, OT5, OT6, OT7 bersedia latihan santai (OT6 minta waktu santai bersama keluarga).</td><td>Latihan Simulasi dipertahankan; ajakan latihan santai bersama pasangan/keluarga.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="tbl-wrap">
+              <table class="ptbl">
+                <caption>Tabel 10. Hasil Analisis Kuesioner Kelompok Anak Muda (n = 10)</caption>
+                <thead><tr><th>Pertanyaan</th><th>Temuan</th><th>Makna bagi rancangan</th></tr></thead>
+                <tbody>
+                  <tr><td>1. Profil</td><td>Usia 18–20 tahun (7 mahasiswa, 1 SMA, 1 bekerja).</td><td>Sampel lebih muda dari persona Dimas (28 th).</td></tr>
+                  <tr><td>2. Kebiasaan digital</td><td>WhatsApp untuk keluarga (AM2, AM4–AM6, AM8, AM10); e-wallet Dana; medsos TikTok, IG, YouTube.</td><td>Pendamping akrab dengan notifikasi WhatsApp/ponsel.</td></tr>
+                  <tr><td>3. Pemahaman deepfake</td><td>6/10 yakin bisa membedakan ciri kaku/intonasi; AM1 nilai suara tiruan sudah terlalu canggih.</td><td>Keyakinan bertumpu pada ciri kasatmata yang kian memudar → jangan andalkan penilaian suara.</td></tr>
+                  <tr><td>4. Pengalaman penipuan</td><td>5 sebut modus: hadiah SMS, telepon asing, investasi bodong, kurir/keluarga lewat WA (AM10).</td><td>Edukasi perlu memberi contoh konkret modus suara tiruan.</td></tr>
+                  <tr><td>5. Edukasi ke orang tua</td><td>7 berperan sebagai pemberi edukasi (kirim video, ingatkan, ajarkan ponsel); orang tua mendengarkan.</td><td>Asumsi Dimas “sulit mengajari orang tua” direvisi; hambatan adalah edukasi satu arah yang tak berlanjut.</td></tr>
+                  <tr><td>6. Harapan saat telepon</td><td>Hubungi anak langsung/jalur lain (AM4, AM8, AM10); waspada identitas statis seperti tanggal lahir mudah dicari (AM2).</td><td>Sejalan dengan Verifikasi Silang; Sandi Keluarga dibuat dinamis, bukan data profil statis.</td></tr>
+                  <tr><td>7. Pendapat sandi</td><td>AM3 sepakat; AM6 &amp; AM10 belum buat karena belum sempat; AM8 rotasi 6–12 bln saat kumpul keluarga; AM7 catat di app catatan.</td><td>Perlu onboarding cepat, pengingat rotasi 6–12 bulan, dan penyimpanan terenkripsi.</td></tr>
+                  <tr><td>8. Kepercayaan pada AI</td><td>AM6, AM8, AM10 hargai penjelasan AI selama keputusan tetap di manusia; AM10 minta notifikasi tak terlalu sering.</td><td>Sesuai prinsip “AI sebagai penjelas, bukan hakim”; batasi frekuensi notifikasi.</td></tr>
+                  <tr><td>9. Privasi &amp; keamanan</td><td>7 sebut batas data (AM2–AM4, AM6–AM8, AM10): tolak akses chat/lokasi/rekaman suara tanpa izin.</td><td>Persetujuan eksplisit, penyamaran data, enkripsi, Pendamping hanya lihat status.</td></tr>
+                  <tr><td>10. Fitur diharapkan</td><td>AM8 usul notifikasi prioritas tembus mode senyap + video call singkat; AM6 &amp; AM10 usul simulasi kuis menyenangkan; AM7 modul edukasi.</td><td>Notifikasi prioritas masuk Verifikasi Silang; Uji Kewaspadaan dikemas seperti kuis singkat.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="tbl-wrap">
+              <table class="ptbl">
+                <caption>Tabel 11. Sintesis Temuan dan Keputusan Rancangan</caption>
+                <thead><tr><th>Temuan</th><th>Bukti dari responden</th><th>Keputusan rancangan</th></tr></thead>
+                <tbody>
+                  <tr><td>Skenario inti terjadi &amp; uang berpindah sebelum berpikir</td><td>OT1 transfer Rp100.000 ke suara mirip teman; OT2 &amp; OT6 ditelepon “polisi”; 4/7 alami modus mengaku orang dikenal/aparat.</td><td>Mode Tenang (tombol JEDA) menjadi fitur <em>Must have</em> sebelum transfer pertama.</td></tr>
+                  <tr><td>Keyakinan membedakan suara tinggi tetapi rapuh</td><td>6/10 anak muda &amp; OT3, OT6 yakin penipu ketahuan; sebaliknya AM1 &amp; OT2 nilai AI makin sulit dibedakan.</td><td>JEDA tidak menilai suara. Verifikasi lewat Sandi Keluarga dan jalur lain.</td></tr>
+                  <tr><td>Pertanyaan tantangan &amp; telepon balik sudah alami</td><td>6/7 orang tua bertanya hal pribadi atau telepon balik; AM4, AM8, AM10 harap jalur lain.</td><td>Sandi Keluarga dan Verifikasi Silang dibangun sebagai kelanjutan kebiasaan alami.</td></tr>
+                  <tr><td>Dukungan sandi baik, praktiknya rendah</td><td>8/17 mendukung/bersedia, baru 2 yang memakai (OT2, OT6); istilah “rahasia” sempat disalahpahami.</td><td>Onboarding cepat dengan contoh, dibantu Pendamping, dan pengingat rotasi 6–12 bulan.</td></tr>
+                  <tr><td>AI diterima sebagai penjelas, bukan hakim</td><td>AM6, AM8, AM10 hargai penjelasan dengan keputusan tetap di tangan manusia.</td><td>Penjelas Risiko tampilkan alasan per poin + label “bukan vonis”; notifikasi dibatasi.</td></tr>
+                  <tr><td>Privasi adalah syarat kepercayaan</td><td>7/10 anak muda &amp; OT5, OT6 tegaskan batas akses data.</td><td>Persetujuan eksplisit, penyamaran data, Pendamping hanya lihat status.</td></tr>
+                  <tr><td>Perangkat dan bahasa harus sederhana</td><td>OT5 minta tampilan sederhana &amp; ringan; WA dipakai 6/7 orang tua.</td><td>Satu aksi per layar, teks besar, desain ringan untuk Android menengah-bawah.</td></tr>
+                  <tr><td>Gagasan baru dari responden</td><td>AM8 notifikasi tembus senyap; AM6/AM10 simulasi kuis kecil; AM3/OT5/OT6 peringatan nomor tak dikenal.</td><td>Notifikasi prioritas masuk Verifikasi Silang; kuis simulasi masuk Uji Kewaspadaan; peringatan nomor dikaji sebagai <em>Could have</em>.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h4>4.2.4 Pengaruh Temuan terhadap Persona &amp; 4.2.5 Keterbatasan</h4>
+            <p>
+              <strong>Revisi Ibu Rina:</strong> asumsi “sungkan menelepon balik” dihapus karena 6/7 orang tua sudah terbiasa bertanya detail atau menelepon balik; diganti hambatan <em>percaya diri berlebihan bahwa penipu mudah dikenali</em> dan <em>belum punya Sandi Keluarga</em>. <strong>Revisi Dimas:</strong> asumsi “sulit mengajari orang tua” dihapus karena orang tua umumnya mendengarkan; diganti hambatan <em>belum sempat menyepakati Sandi Keluarga dan melatih orang tua</em> serta kebutuhan notifikasi prioritas. Keterbatasan sampel (n = 17, baru 2 responden berusia 50+, AM9 dikecualikan sebagian) akan dilengkapi dengan wawancara mendalam dan uji skenario simulasi.
+            </p>
+          </section>
+
+          <!-- 4.2.6 Data Sekunder + Grafik SVG -->
+          <section class="prop-sec" id="bab4-2-6">
+            <h3>4.2.6 Data Sekunder: Statistik Penipuan dan Literasi Digital</h3>
+
+            <div class="tbl-wrap">
+              <table class="ptbl">
+                <caption>Tabel 12. Ringkasan Data Sekunder Penipuan dan Literasi Digital</caption>
+                <thead><tr><th>Indikator</th><th>Nilai</th><th>Sumber dan periode</th></tr></thead>
+                <tbody>
+                  <tr><td>Laporan kumulatif IASC</td><td>702.342 laporan; 1.372.483 rekening terindikasi &amp; 702.833 rekening diblokir</td><td>Satgas PASTI / Bisnis.com (2026); 22 Nov 2024–30 Sep 2026</td></tr>
+                  <tr><td>Kerugian yang dilaporkan</td><td>Rp9,1 triliun dari 432.637 laporan</td><td>OJK / Kontan (2026); s.d. 14 Jan 2026</td></tr>
+                  <tr><td>Laporan Jawa Barat</td><td>131.445 laporan, tertinggi secara nasional</td><td>OJK Jabar / JPNN (2026); Nov 2024–Jun 2026</td></tr>
+                  <tr><td>Modus <em>fake call</em></td><td>44.446 laporan, peringkat ke-2 dari 5 modus terbanyak</td><td>OJK / Kontan (2026); s.d. 14 Jan 2026</td></tr>
+                  <tr><td>Rata-rata kerugian/laporan</td><td><em>Fake call</em> &plusmn; Rp32,9 juta vs belanja daring &plusmn; Rp15,7 juta</td><td>Hitungan tim dari JPNN (2026)</td></tr>
+                  <tr><td>Kecepatan pelaporan</td><td>80% pelapor melapor &gt; 12 jam setelah kejadian</td><td>OJK / Detik Finance (2026a)</td></tr>
+                  <tr><td>Dana korban diamankan</td><td>Rp674,1 miliar (~7% dari kerugian yang dilaporkan)</td><td>Detik Finance (2026b)</td></tr>
+                  <tr><td>Skor IMDI nasional</td><td>44,53 pada 2025 (naik 1,19 poin dari 43,34 pada 2024)</td><td>Komdigi (2025)</td></tr>
+                  <tr><td>Pilar literasi digital IMDI</td><td>49,28 pada 2025 dibanding 58,25 pada 2024</td><td>Katadata (2025); GoodStats (2025)</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="chart-grid">
+              <!-- Gambar 3 -->
+              <div class="chart-box">
+                <h4>Gambar 3. Pertumbuhan Laporan Kumulatif ke IASC</h4>
+                <small>Sumber: Bisnis.com (2025a, 2026), Kontan (2026), Detik Finance (2026a)</small>
+                <svg viewBox="0 0 360 190" width="100%" role="img" aria-label="Grafik laporan kumulatif IASC dari 128.281 hingga 702.342">
+                  <line x1="38" y1="150" x2="345" y2="150" stroke="#c8d6d4"/>
+                  <g fill="#4f6266" font-size="9.5" text-anchor="middle">
+                    <rect x="50" y="128" width="38" height="22" rx="4" fill="#8fb3b0"/><text x="69" y="123" font-weight="700">128.281</text><text x="69" y="164">23 Mei 25</text>
+                    <rect x="110" y="79" width="38" height="71" rx="4" fill="#8fb3b0"/><text x="129" y="74" font-weight="700">411.055</text><text x="129" y="164">28 Des 25</text>
+                    <rect x="170" y="75" width="38" height="75" rx="4" fill="#8fb3b0"/><text x="189" y="70" font-weight="700">432.637</text><text x="189" y="164">14 Jan 26</text>
+                    <rect x="230" y="50" width="38" height="100" rx="4" fill="#8fb3b0"/><text x="249" y="45" font-weight="700">579.459</text><text x="249" y="164">31 Mei 26</text>
+                    <rect x="290" y="29" width="38" height="121" rx="4" fill="#0f5c63"/><text x="309" y="23" font-weight="800" fill="#0f5c63">702.342</text><text x="309" y="164">30 Sep 26</text>
+                  </g>
+                </svg>
+              </div>
+
+              <!-- Gambar 4 -->
+              <div class="chart-box">
+                <h4>Gambar 4. Lima Modus Penipuan Terbanyak di IASC</h4>
+                <small>Sumber: Kontan (2026), data s.d. 14 Januari 2026</small>
+                <svg viewBox="0 0 360 190" width="100%" role="img" aria-label="Lima modus penipuan terbanyak IASC dengan fake call di posisi kedua">
+                  <g font-size="10" fill="#1b2a2e">
+                    <text x="4" y="25">Belanja online</text><rect x="115" y="13" width="180" height="16" rx="4" fill="#8fb3b0"/><text x="301" y="25" font-weight="700">73.743</text>
+                    <text x="4" y="57" font-weight="800" fill="#b3261e">Fake call</text><rect x="115" y="45" width="108" height="16" rx="4" fill="#c04b38"/><text x="229" y="57" font-weight="800" fill="#b3261e">44.446</text>
+                    <text x="4" y="89">Investasi</text><rect x="115" y="77" width="64" height="16" rx="4" fill="#8fb3b0"/><text x="185" y="89" font-weight="700">26.365</text>
+                    <text x="4" y="121">Lowongan kerja</text><rect x="115" y="109" width="57" height="16" rx="4" fill="#8fb3b0"/><text x="178" y="121" font-weight="700">23.469</text>
+                    <text x="4" y="153">Media sosial</text><rect x="115" y="141" width="49" height="16" rx="4" fill="#8fb3b0"/><text x="170" y="153" font-weight="700">19.983</text>
+                  </g>
+                </svg>
+              </div>
+
+              <!-- Gambar 5 -->
+              <div class="chart-box">
+                <h4>Gambar 5. Waktu Pelaporan &amp; Proporsi Dana Diamankan</h4>
+                <small>Sumber: Detik Finance (2026a, 2026b)</small>
+                <svg viewBox="0 0 360 170" width="100%" role="img" aria-label="80 persen pelapor melapor lebih dari 12 jam dan 7 persen dana korban berhasil diamankan">
+                  <!-- Donut 1: 80% -->
+                  <circle cx="95" cy="78" r="42" fill="none" stroke="#e4e8e7" stroke-width="18"/>
+                  <circle cx="95" cy="78" r="42" fill="none" stroke="#c04b38" stroke-width="18" stroke-dasharray="211 264" transform="rotate(-90 95 78)"/>
+                  <text x="95" y="84" text-anchor="middle" font-size="18" font-weight="800" fill="#1b2a2e">80%</text>
+                  <text x="95" y="144" text-anchor="middle" font-size="10" fill="#4f6266">Melapor &gt; 12 jam</text>
+                  <!-- Donut 2: 7% -->
+                  <circle cx="265" cy="78" r="42" fill="none" stroke="#e4e8e7" stroke-width="18"/>
+                  <circle cx="265" cy="78" r="42" fill="none" stroke="#0f5c63" stroke-width="18" stroke-dasharray="18.5 264" transform="rotate(-90 265 78)"/>
+                  <text x="265" y="84" text-anchor="middle" font-size="18" font-weight="800" fill="#1b2a2e">7%</text>
+                  <text x="265" y="144" text-anchor="middle" font-size="10" fill="#4f6266">Rp674,1 M dari Rp9,3 T</text>
+                </svg>
+              </div>
+
+              <!-- Gambar 6 -->
+              <div class="chart-box">
+                <h4>Gambar 6. Skor IMDI 2022–2025 &amp; Pilar Literasi Digital</h4>
+                <small>Sumber: Komdigi (2025), detikInet (2025), Katadata (2025), GoodStats (2025)</small>
+                <svg viewBox="0 0 360 175" width="100%" role="img" aria-label="Skor IMDI naik menjadi 44,53 pada 2025 namun pilar literasi turun dari 58,25 ke 49,28">
+                  <line x1="25" y1="138" x2="185" y2="138" stroke="#c8d6d4"/>
+                  <polyline points="42,102 85,78 128,77 170,71" fill="none" stroke="#0f5c63" stroke-width="2.6"/>
+                  <g fill="#0f5c63" font-size="9.5" text-anchor="middle" font-weight="700">
+                    <circle cx="42" cy="102" r="4"/><text x="42" y="93">37,80</text><text x="42" y="152" fill="#4f6266">2022</text>
+                    <circle cx="85" cy="78" r="4"/><text x="85" y="69">43,18</text><text x="85" y="152" fill="#4f6266">2023</text>
+                    <circle cx="128" cy="77" r="4"/><text x="128" y="68">43,34</text><text x="128" y="152" fill="#4f6266">2024</text>
+                    <circle cx="170" cy="71" r="4"/><text x="170" y="62">44,53</text><text x="170" y="152" fill="#4f6266">2025</text>
+                  </g>
+                  <line x1="220" y1="138" x2="345" y2="138" stroke="#c8d6d4"/>
+                  <g font-size="9.5" text-anchor="middle" font-weight="700">
+                    <rect x="238" y="45" width="36" height="93" rx="4" fill="#8fb3b0"/><text x="256" y="39" fill="#1b2a2e">58,25</text><text x="256" y="152" fill="#4f6266">2024</text>
+                    <rect x="294" y="60" width="36" height="78" rx="4" fill="#c04b38"/><text x="312" y="54" fill="#b3261e">49,28</text><text x="312" y="152" fill="#4f6266">2025</text>
+                  </g>
+                </svg>
+              </div>
+            </div>
+          </section>
+
+          <!-- 4.2.7 Audit Kompetitor & 4.2.8 Tinjauan Pustaka -->
+          <section class="prop-sec" id="bab4-2-7">
+            <h3>4.2.7 Audit Kompetitor di Play Store dan App Store</h3>
+            <p>Audit dilakukan pada 6 Desember 2026 terhadap empat aplikasi pengenal penelepon &amp; penyaring spam terdekat: Truecaller, Whoscall, Getcontact, dan Phone by Google.</p>
+
+            <div class="tbl-wrap">
+              <table class="ptbl">
+                <caption>Tabel 13. Audit Kompetitor Aplikasi Pengenal Penelepon dan Penyaring Spam</caption>
+                <thead><tr><th>Aplikasi</th><th>Fokus &amp; fitur dinyatakan</th><th>Rating &amp; skala</th><th>Celah bagi JEDA (analisis tim)</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Truecaller</strong></td><td>Pengenal penelepon &amp; pemblokir spam; iklan &amp; pembelian dalam aplikasi.</td><td>Play Store 4,4 (~29 jt ulasan, 1M+ unduhan); App Store 4,5</td><td>Membantu sebelum panggilan diangkat; tidak ada panduan saat sudah terhubung dan didesak transfer.</td></tr>
+                  <tr><td><strong>Whoscall</strong></td><td>Kenali nomor tak dikenal, blokir panggilan/SMS, laporan nomor; iklan &amp; IAP.</td><td>Play Store 3,8 (~803 rb ulasan, 50 jt+ unduhan); App Store 4,7</td><td>Kuat pada pelaporan komunitas; belum ada verifikasi keluarga maupun panduan setelah terlanjur transfer.</td></tr>
+                  <tr><td><strong>Getcontact</strong></td><td>Pengenal penelepon &amp; pemblokir spam, fitur lanjutan berbayar.</td><td>Play Store ~3,9 (~4,2 jt ulasan); App Store 4,4</td><td>Berfokus pada identifikasi nomor; tidak melibatkan peran anggota keluarga pendamping.</td></tr>
+                  <tr><td><strong>Phone by Google</strong></td><td>Aplikasi telepon bawaan Android; menandai dugaan spam &amp; alih ke pesan suara.</td><td>Bawaan perangkat</td><td>Bergantung pada penandaan nomor dan tidak melibatkan keluarga.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="chart-grid">
+              <!-- Gambar 7 -->
+              <div class="chart-box">
+                <h4>Gambar 7. Rating Aplikasi Kompetitor (Skala 5)</h4>
+                <small>Play Store (hijau tua) vs App Store (hijau muda)</small>
+                <svg viewBox="0 0 360 175" width="100%" role="img" aria-label="Perbandingan rating Play Store dan App Store untuk Truecaller, Whoscall, dan Getcontact">
+                  <line x1="25" y1="140" x2="345" y2="140" stroke="#c8d6d4"/>
+                  <g font-size="10" text-anchor="middle" font-weight="700">
+                    <!-- Truecaller 4.4 / 4.5 -->
+                    <rect x="48" y="42" width="26" height="98" rx="3" fill="#0f5c63"/><text x="61" y="36" fill="#0f5c63">4,4</text>
+                    <rect x="78" y="40" width="26" height="100" rx="3" fill="#8fb3b0"/><text x="91" y="34" fill="#4f6266">4,5</text>
+                    <text x="76" y="156" fill="#1b2a2e">Truecaller</text>
+                    <!-- Whoscall 3.8 / 4.7 -->
+                    <rect x="152" y="55" width="26" height="85" rx="3" fill="#0f5c63"/><text x="165" y="49" fill="#0f5c63">3,8</text>
+                    <rect x="182" y="35" width="26" height="105" rx="3" fill="#8fb3b0"/><text x="195" y="29" fill="#4f6266">4,7</text>
+                    <text x="180" y="156" fill="#1b2a2e">Whoscall</text>
+                    <!-- Getcontact 3.9 / 4.4 -->
+                    <rect x="256" y="53" width="26" height="87" rx="3" fill="#0f5c63"/><text x="269" y="47" fill="#0f5c63">3,9</text>
+                    <rect x="286" y="42" width="26" height="98" rx="3" fill="#8fb3b0"/><text x="299" y="36" fill="#4f6266">4,4</text>
+                    <text x="284" y="156" fill="#1b2a2e">Getcontact</text>
+                  </g>
+                </svg>
+              </div>
+
+              <!-- Gambar 8 -->
+              <div class="chart-box">
+                <h4>Gambar 8. Kerugian menurut Usia AS 2025 &amp; Akurasi Deteksi Suara</h4>
+                <small>Sumber: HousingWire (2026), AARP (2026), Mai dkk. (2023, n = 529)</small>
+                <svg viewBox="0 0 360 175" width="100%" role="img" aria-label="Usia 60+ rugi 7,75 miliar dolar AS dibanding 4,6 miliar usia 30-40an; akurasi deteksi suara tiruan 73 persen">
+                  <line x1="25" y1="140" x2="190" y2="140" stroke="#c8d6d4"/>
+                  <g font-size="9.5" text-anchor="middle" font-weight="700">
+                    <rect x="46" y="38" width="44" height="102" rx="4" fill="#c04b38"/><text x="68" y="32" fill="#b3261e">US$7,75 M</text><text x="68" y="155" fill="#1b2a2e">Usia 60+</text>
+                    <rect x="116" y="79" width="44" height="61" rx="4" fill="#8fb3b0"/><text x="138" y="73" fill="#4f6266">US$4,6 M</text><text x="138" y="155" fill="#1b2a2e">30–40an</text>
+                  </g>
+                  <circle cx="282" cy="82" r="42" fill="none" stroke="#e4e8e7" stroke-width="17"/>
+                  <circle cx="282" cy="82" r="42" fill="none" stroke="#0f5c63" stroke-width="17" stroke-dasharray="193 264" transform="rotate(-90 282 82)"/>
+                  <text x="282" y="88" text-anchor="middle" font-size="18" font-weight="800" fill="#1b2a2e">73%</text>
+                  <text x="282" y="155" text-anchor="middle" font-size="9.5" fill="#4f6266">Akurasi deteksi suara</text>
+                </svg>
+              </div>
+            </div>
+
+            <h3>4.2.8 Matriks Tinjauan Pustaka</h3>
+            <div class="tbl-wrap">
+              <table class="ptbl">
+                <caption>Tabel 14. Matriks Tinjauan Pustaka dan Implikasi bagi JEDA</caption>
+                <thead><tr><th>Sumber</th><th>Temuan atau ketentuan</th><th>Implikasi bagi JEDA</th></tr></thead>
+                <tbody>
+                  <tr><td>Mai dkk. (2023)</td><td>529 partisipan benar 73% membedakan suara tiruan, pelatihan singkat hanya sedikit membantu.</td><td>Pengguna tidak diminta menilai suara; verifikasi dilakukan lewat jalur lain.</td></tr>
+                  <tr><td>McAfee (2023)</td><td>70% responden tidak yakin membedakan suara tiruan; pesan kecelakaan/perampokan paling mungkin ditanggapi.</td><td>Skenario “anak kecelakaan” menjadi skenario inti pengujian dan Uji Kewaspadaan.</td></tr>
+                  <tr><td>FBI IC3 2025 (HousingWire; AARP, 2026)</td><td>Usia 60+ menanggung kerugian terbesar ~US$7,75 miliar (naik 59%), termasuk kasus tiruan suara.</td><td>Pengguna utama lansia: satu aksi per layar, teks besar, dan peran Pendamping.</td></tr>
+                  <tr><td>Amershi dkk. (2019)</td><td>Pedoman interaksi manusia–AI: jelaskan kemampuan &amp; alasan, beri kendali kepada pengguna.</td><td>Penjelas Risiko dengan label “bukan vonis”, alasan per tanda bahaya, mudah ditutup.</td></tr>
+                  <tr><td>Nielsen (1994)</td><td>Heuristik kebergunaan: pencegahan kesalahan, visibilitas status, pengenalan lebih baik dari pengingatan.</td><td>Status langkah selalu terlihat dan pilihan ditampilkan, bukan harus diingat.</td></tr>
+                  <tr><td>W3C (2023), WCAG 2.2</td><td>Kontras teks minimal 4,5:1 dan target sentuh minimal 24 &times; 24 px CSS.</td><td>Dipakai pada fondasi Design System (Tabel 17).</td></tr>
+                  <tr><td>RI (2022), UU 27/2022</td><td>Pemrosesan data pribadi memerlukan persetujuan eksplisit.</td><td>Persetujuan eksplisit sebelum analisis, Pendamping tidak dapat membaca isi pesan.</td></tr>
+                  <tr><td>Komdigi (2025), IMDI</td><td>Pilar literasi digital 49,28 pada 2025 sementara infrastruktur naik.</td><td>Antarmuka tidak mengandalkan literasi pengguna dan memakai bahasa awam.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- 4.3 Define -->
+          <section class="prop-sec" id="bab4-3">
+            <h3>4.3 Define (Merumuskan Masalah)</h3>
+            <div class="hmw">
+              Rumusan <em>How Might We</em>: “Bagaimana kita dapat membantu orang tua yang sedang panik menerima telepon darurat palsu untuk berhenti sejenak dan memverifikasi lewat jalur lain, tanpa harus menilai apakah suara itu asli?”
+            </div>
+
+            <div class="tbl-wrap">
+              <table class="ptbl">
+                <caption>Tabel 15. Peta Perjalanan Pengguna (Journey Map)</caption>
+                <thead><tr><th>Tahap</th><th>Yang dialami</th><th>Titik masalah (bukti)</th><th>Peluang desain (fitur JEDA)</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>0. Persiapan</strong> (sebelum kejadian)</td><td>Dimas &amp; Ibu Rina belum menyepakati Sandi Keluarga; edukasi hanya video/tautan satu arah.</td><td>Baru 2/17 sudah pakai sandi (OT2, OT6); belum sempat (AM6, AM10); istilah “rahasia” disalahpahami (OT1, OT4).</td><td>Onboarding “kesepakatan keluarga” dengan contoh, Pendamping atur dari jauh, pengingat rotasi 6–12 bulan.</td></tr>
+                  <tr><td><strong>1. Telepon masuk</strong></td><td>Ibu Rina menerima telepon bersuara mirip Dimas: “Ma, aku kecelakaan, transfer sekarang.”</td><td>Langsung percaya karena suara dikenal (OT1 transfer Rp100.000; AM1 nilai suara AI terlalu canggih).</td><td>Tombol JEDA besar di layar utama, terjangkau sebelum transfer pertama.</td></tr>
+                  <tr><td><strong>2. Tekanan</strong></td><td>Didesak transfer ke rekening baru dan dilarang menelepon orang lain.</td><td>Panik dan tidak sempat berpikir (OT1); percaya diri berlebihan juga berisiko (OT3, OT6).</td><td>Mode Tenang: napas visual, hitung mundur 60 detik, kalimat “Tenang. Belum perlu transfer apa pun.”</td></tr>
+                  <tr><td><strong>3. Keputusan</strong></td><td>Bingung percaya atau tidak; terbiasa tanya hal pribadi atau telepon balik.</td><td>Sebagian menilai “dari suaranya” (OT4); tidak ada langkah aman yang terpandu.</td><td>Tiga langkah bertahap dengan satu aksi per layar dan bahasa awam.</td></tr>
+                  <tr><td><strong>4. Verifikasi</strong></td><td>Ibu Rina tanya Sandi Keluarga; JEDA kirim tantangan ke ponsel Dimas lewat kanal lain.</td><td>Notifikasi biasa bisa terlewat saat ponsel senyap (AM8 usulkan notifikasi prioritas).</td><td>Sandi Keluarga dinamis dan Verifikasi Silang notifikasi prioritas + tiga status hasil.</td></tr>
+                  <tr><td><strong>5. Pelaporan</strong></td><td>Jika tidak terverifikasi, Ibu Rina melapor dan Dimas langsung diberi tahu.</td><td>Tidak tahu melapor ke mana, bukti berserakan; kekhawatiran privasi (OT5, AM6, AM10).</td><td>Lapor Satu Ketukan otomatis; Pendamping hanya terima status, bukan isi pesan/panggilan.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Gambar 9: Kurva Emosi -->
+            <div class="chart-box">
+              <h4>Gambar 9. Kurva Emosi Studi Kasus Ibu Rina dan Dimas (Tanpa JEDA vs Dengan JEDA)</h4>
+              <small>Interpretasi tim atas temuan kuesioner (n = 17); kurva dengan JEDA adalah target rancangan untuk diuji pada tahap Test.</small>
+              <svg viewBox="0 0 640 165" width="100%" role="img" aria-label="Perbandingan kurva emosi tanpa JEDA yang menurun ke panik dan terlambat versus dengan JEDA yang lebih tenang dan terarah">
+                <line x1="55" y1="25" x2="590" y2="25" stroke="#eef2f1"/>
+                <line x1="55" y1="75" x2="590" y2="75" stroke="#eef2f1" stroke-dasharray="4 4"/>
+                <line x1="55" y1="125" x2="590" y2="125" stroke="#eef2f1"/>
+                <text x="12" y="30" font-size="10" fill="#0f5c63" font-weight="700">Tenang</text>
+                <text x="12" y="130" font-size="10" fill="#b3261e" font-weight="700">Panik</text>
+                <!-- Tanpa JEDA -->
+                <polyline points="75,70 175,92 275,122 375,112 475,118 575,126" fill="none" stroke="#c04b38" stroke-width="2.5" stroke-dasharray="6 4"/>
+                <!-- Dengan JEDA -->
+                <polyline points="75,55 175,75 275,58 375,42 475,34 575,28" fill="none" stroke="#0f5c63" stroke-width="3"/>
+                <g font-size="9.5" text-anchor="middle" fill="#1b2a2e" font-weight="700">
+                  <circle cx="75" cy="55" r="4.5" fill="#0f5c63"/><text x="75" y="148">0. Persiapan</text>
+                  <circle cx="175" cy="75" r="4.5" fill="#0f5c63"/><text x="175" y="148">1. Telepon</text>
+                  <circle cx="275" cy="58" r="4.5" fill="#0f5c63"/><text x="275" y="148">2. Tekanan</text>
+                  <circle cx="375" cy="42" r="4.5" fill="#0f5c63"/><text x="375" y="148">3. Keputusan</text>
+                  <circle cx="475" cy="34" r="4.5" fill="#0f5c63"/><text x="475" y="148">4. Verifikasi</text>
+                  <circle cx="575" cy="28" r="4.5" fill="#0f5c63"/><text x="575" y="148">5. Pelaporan</text>
+                </g>
+              </svg>
+            </div>
+          </section>
+
+          <!-- 4.4 Ideate -->
+          <section class="prop-sec" id="bab4-4">
+            <h3>4.4 Ideate (Menggagas Solusi)</h3>
+            <p>Prioritas fitur disusun dengan pendekatan MoSCoW. Peta Struktur Informasi (Gambar 10) dan Alur Pengguna (Gambar 11) dapat dilihat lengkap pada halaman <a href="/docs/user-flow.html">User Flow &amp; Struktur Informasi</a>.</p>
+
+            <div class="tbl-wrap">
+              <table class="ptbl">
+                <caption>Tabel 16. Prioritas Fitur (MoSCoW)</caption>
+                <thead><tr><th>Prioritas</th><th>Fitur</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="badge ok">Must have</span></td><td>Tombol JEDA (Mode Tenang), Sandi Keluarga, Verifikasi Silang dengan notifikasi berprioritas tinggi, hasil verifikasi tiga status, Lapor Satu Ketukan.</td></tr>
+                  <tr><td><span class="badge teal">Should have</span></td><td>Cek Pesan dengan Penjelas Risiko, Mode Lansia dan Pendamping.</td></tr>
+                  <tr><td><span class="badge warn">Could have</span></td><td>Latihan Simulasi “Uji Kewaspadaan”, dukungan bahasa daerah, tips harian, pengingat rotasi Sandi Keluarga (6–12 bulan), modul edukasi singkat tanda penipuan, peringatan nomor tidak dikenal (bergantung izin sistem).</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- 4.5 Prototype -->
+          <section class="prop-sec" id="bab4-5">
+            <h3>4.5 Prototype (Membuat Prototipe)</h3>
+            <h4>4.5.1 Tahapan Fidelitas &amp; 4.5.3 Cakupan Layar</h4>
+            <p>
+              Prototipe mencakup tiga alur interaktif utama: <strong>Alur A</strong> (JEDA → verifikasi → hasil), <strong>Alur B</strong> (Cek Pesan → penjelasan tanda bahaya), dan <strong>Alur C</strong> (hasil mencurigakan → Lapor Satu Ketukan).
+            </p>
+            <ul>
+              <li><a href="/docs/wireframe.html">Wireframe Low Fidelity (11 layar Gambar 12 + Mode Lansia &amp; Desktop)</a></li>
+              <li><a href="/index.html">Prototipe Web Interaktif (Beranda, Keluarga, Verifikasi, Cek Pesan, Bantuan)</a>: lima menu mengikuti Tabel 4; Sandi Keluarga, Verifikasi Silang, Cek Pesan, dan Lapor Satu Ketukan berjalan sebagai simulasi di peramban tanpa mengirim data. Suara Pemandu dan maskot Ciko adalah pelengkap yang tidak mengubah alur pada Gambar 10 dan 11.</li>
+              <li><a href="https://www.figma.com/design/S9EU4FGtC9CX3DW0J3YT19/Untitled?node-id=0-1&amp;p=f&amp;t=jcriZEAG1qgvKhgF-0" target="_blank" rel="noopener noreferrer">Tautan Prototipe Figma High Fidelity (Gambar 13–16)</a></li>
+            </ul>
+
+            <h4>4.5.2 Fondasi Design System</h4>
+            <div class="tbl-wrap">
+              <table class="ptbl">
+                <caption>Tabel 17. Fondasi Design System</caption>
+                <thead><tr><th>Elemen</th><th>Rancangan</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Palet warna</strong></td><td>Teal tua <code>#0F5C63</code> (aksi utama), latar lembut <code>#F2F8F7</code>, hijau <code>#1B7F4B</code> (terverifikasi), kuning tua <code>#B45309</code> (belum pasti), merah <code>#B3261E</code> (tidak terverifikasi), teks <code>#1B2A2E</code>. Rasio kontras diverifikasi terhadap target WCAG AA.</td></tr>
+                  <tr><td><strong>Tipografi</strong></td><td>Huruf sans-serif yang jelas (Plus Jakarta Sans). Teks isi minimal 18 sp, judul 28–32 sp, Mode Lansia minimal 22 sp.</td></tr>
+                  <tr><td><strong>Komponen</strong></td><td>Tombol JEDA besar, tombol aksi utama dan sekunder, kartu status keluarga, kartu hasil verifikasi, kartu tanda bahaya, dan penghitung mundur.</td></tr>
+                  <tr><td><strong>Area sentuh</strong></td><td>Minimal 48 &times; 48 dp dengan jarak antartombol yang cukup untuk jari yang kurang presisi.</td></tr>
+                  <tr><td><strong>Bahasa dan suara</strong></td><td>Kalimat pendek, nada menenangkan, dan pemandu suara pada Mode Lansia.</td></tr>
+                  <tr><td><strong>Gerak</strong></td><td>Animasi napas yang lambat dan dapat dimatikan (<code>prefers-reduced-motion</code>), tanpa kedipan mengagetkan.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h4>4.5.4 Penerapan 10 Heuristik Kebergunaan Nielsen</h4>
+            <div class="tbl-wrap">
+              <table class="ptbl">
+                <caption>Tabel 18. Penerapan 10 Heuristik Kebergunaan Nielsen pada JEDA</caption>
+                <thead><tr><th>Heuristik Nielsen</th><th>Penerapan pada JEDA</th><th>Layar atau fitur terkait</th></tr></thead>
+                <tbody>
+                  <tr><td>1. Visibilitas status sistem</td><td>Hitung mundur 60 detik, penanda “langkah ke-1 dari 3”, tiga status hasil verifikasi, keluarga terhubung, dan status menunggu jawaban.</td><td>Mode Tenang, Verifikasi, Beranda</td></tr>
+                  <tr><td>2. Kesesuaian sistem &amp; dunia nyata</td><td>Bahasa awam (“Tenang. Belum perlu transfer apa pun.”); Sandi Keluarga disebut kesepakatan keluarga disertai contoh.</td><td>Mode Tenang, Keluarga, Penjelas Risiko</td></tr>
+                  <tr><td>3. Kontrol dan kebebasan pengguna</td><td>AI hanya menjelaskan; tombol kembali/tutup jelas; animasi napas dapat dimatikan; ringkasan bukti dapat diperiksa; Pendamping berbasis izin.</td><td>Semua layar, Cek Pesan, Lapor, Pendamping</td></tr>
+                  <tr><td>4. Konsistensi dan standar</td><td>Warna status hijau/kuning/merah selalu disertai ikon dan teks; komponen kartu dan tombol dipakai ulang; navigasi lima menu konsisten.</td><td>Design System, navigasi, Pusat Bantuan</td></tr>
+                  <tr><td>5. Pencegahan kesalahan</td><td>Mode Tenang memperlambat transfer; status “Belum bisa dipastikan” ingatkan “Jangan transfer dulu”; konfirmasi sebelum kirim tantangan/laporan.</td><td>Mode Tenang, Verifikasi, Lapor Satu Ketukan</td></tr>
+                  <tr><td>6. Mengenali lebih baik dari mengingat</td><td>Tiga langkah tampil berurutan; navigasi memakai ikon+label; contoh pertanyaan sandi tersedia; ringkasan bukti tersusun otomatis.</td><td>Mode Tenang, Keluarga, Lapor Satu Ketukan</td></tr>
+                  <tr><td>7. Fleksibilitas dan efisiensi</td><td>Satu ketukan tombol JEDA dan lapor; pesan dapat ditempel langsung; Mode Lansia untuk kesederhanaan, Pendamping atur dari jauh, notifikasi prioritas.</td><td>Beranda, Cek Pesan, Mode Lansia, Pendamping</td></tr>
+                  <tr><td>8. Desain estetis dan minimalis</td><td>Satu aksi utama per layar tanpa iklan; Beranda memuat tombol JEDA, status keluarga, tips harian; palet lembut &amp; gerak lambat.</td><td>Beranda, Mode Tenang, Design System</td></tr>
+                  <tr><td>9. Kenali, diagnosis, &amp; pulih dari kesalahan</td><td>Penjelas Risiko uraikan alasan tiap tanda bahaya; status “Belum bisa dipastikan” sarankan ulangi; panduan “sudah terlanjur transfer”.</td><td>Penjelas Risiko, hasil verifikasi, Pusat Bantuan</td></tr>
+                  <tr><td>10. Bantuan dan dokumentasi</td><td>Pusat Bantuan memuat lapor, panduan terlanjur transfer, edukasi singkat, onboarding contoh, Uji Kewaspadaan, dan suara pemandu.</td><td>Pusat Bantuan, onboarding, Uji Kewaspadaan</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Tiga heuristik paling menentukan pada momen panik menurut analisis tim: <strong>visibilitas status sistem</strong>, <strong>pencegahan kesalahan</strong>, dan <strong>desain minimalis</strong>.</p>
+          </section>
+
+          <!-- 4.6 Test & 4.7 Rencana -->
+          <section class="prop-sec" id="bab4-6">
+            <h3>4.6 Test (Pengujian) &amp; 4.7 Rencana Pengembangan Lanjutan</h3>
+            <p>
+              Pengujian kebergunaan dirancang menggunakan skenario simulasi yang etis (peserta diberi tahu bahwa telepon/pesan adalah rekayasa, memberi persetujuan, dan dapat berhenti kapan saja). Uji dengan lima peserta dipilih untuk menemukan masalah kebergunaan utama secara berulang (Nielsen, 2000).
+            </p>
+
+            <div class="tbl-wrap">
+              <table class="ptbl">
+                <caption>Tabel 19. Tugas dan Metrik Pengujian</caption>
+                <thead><tr><th>Tugas simulasi</th><th>Skenario</th><th>Yang diukur</th></tr></thead>
+                <tbody>
+                  <tr><td>1. Memulai JEDA</td><td>Peserta menerima “telepon” mendesak dan diminta bertindak.</td><td>Berhasil atau tidak, waktu menemukan tombol JEDA.</td></tr>
+                  <tr><td>2. Verifikasi</td><td>Peserta menjalankan Sandi Keluarga dan Verifikasi Silang.</td><td>Keberhasilan tugas, jumlah salah tekan.</td></tr>
+                  <tr><td>3. Cek Pesan</td><td>Peserta menempel pesan mencurigakan dan membaca hasilnya.</td><td>Pemahaman penjelasan tanda bahaya.</td></tr>
+                  <tr><td>4. Lapor</td><td>Peserta melaporkan dengan Lapor Satu Ketukan.</td><td>Waktu penyelesaian dan kejelasan langkah.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Target rancangan yang ditetapkan adalah <strong>keberhasilan tugas inti minimal 80%</strong> dan <strong>skor System Usability Scale (SUS) di atas 68</strong> (Brooke, 1996).</p>
+
+            <h4>4.7 Rencana Pengembangan Lanjutan</h4>
+            <ul>
+              <li>Menyiapkan <em>handoff</em>: struktur halaman, penamaan layer konsisten, pustaka komponen, dan spesifikasi interaksi.</li>
+              <li>Membangun versi awal aplikasi Android dengan layanan sinkronisasi keluarga, Verifikasi Silang, dan integrasi model bahasa.</li>
+              <li>Menjalankan uji coba terbatas bersama keluarga dan komunitas, dengan masukan untuk iterasi berikutnya.</li>
+            </ul>
+          </section>
+
+          <!-- BAB V -->
+          <section class="prop-sec" id="bab5">
+            <h2>Bab V · Penutup</h2>
+            <h3>5.1 Kesimpulan</h3>
+            <p>
+              JEDA menjawab masalah penipuan suara dan video palsu buatan AI dari sisi yang sering terlewat, yaitu keadaan panik dan tekanan waktu yang dialami korban. Rancangan ini tidak berlomba mendeteksi deepfake, melainkan memperlambat pengguna, memverifikasi lewat jalur lain, dan memakai AI sebagai penjelas yang tidak memvonis.
+            </p>
+            <h3>5.2 Saran dan Tindak Lanjut</h3>
+            <ul>
+              <li>Menyempurnakan persona dan prioritas fitur dengan wawancara mendalam, khususnya dengan orang tua berusia 50 tahun ke atas.</li>
+              <li>Melaksanakan uji kebergunaan dan mengiterasi prototipe sesuai temuan.</li>
+              <li>Memperluas dukungan bahasa daerah dan bahasa yang sangat sederhana untuk pengguna lansia.</li>
+              <li>Menjajaki kerja sama dengan kanal pelaporan resmi dan komunitas literasi digital agar edukasi dan pelaporan semakin terhubung.</li>
+            </ul>
+          </section>
+
+          <!-- DAFTAR PUSTAKA -->
+          <section class="prop-sec" id="pustaka">
+            <h2>Daftar Pustaka</h2>
+            <ul class="bib-list">
+              <li>AARP. (2026). <em>New FBI report: $20.9 billion lost to internet crimes in 2025, older adults hit hardest.</em> https://www.aarp.org/money/scams-fraud/fbi-ftc-report-2025-losses.html</li>
+              <li>Amershi, S., Weld, D., Vorvoreanu, M., Fourney, A., Nushi, B., Collisson, P., … Horvitz, E. (2019). Guidelines for human-AI interaction. <em>CHI 2019</em> (hlm. 1–13). ACM. https://doi.org/10.1145/3290605.3300233</li>
+              <li>App Pricing Lab. (2026). <em>Whoscall: Safer Together</em> [Google Play]. https://apppricinglab.com/app/google_play/gogolook.callgogolook2</li>
+              <li>AppFollow. (2026). <em>Getcontact</em> [App Store AS]. https://apps.appfollow.io/ios/getcontact/1010631459?country=us</li>
+              <li>AppGoblin. (2026a). <em>Getcontact</em> [Google Play]. https://appgoblin.info/apps/app.source.getcontact</li>
+              <li>AppGoblin. (2026b). <em>Truecaller: Spam Call Blocker</em> [Google Play]. https://appgoblin.info/apps/com.truecaller</li>
+              <li>Bisnis.com. (2025a, 31 Mei). <em>Lima modus penipuan paling marak, OJK soroti belanja online, investasi bodong hingga tawaran kerja fiktif.</em></li>
+              <li>Bisnis.com. (2025b, 7 Oktober). <em>Infrastruktur dan ekosistem pilar utama pendongkrak Indeks Masyarakat Digital 2025.</em></li>
+              <li>Bisnis.com. (2026, 19 November). <em>Modus penipuan online terbaru: Tawaran kerja, love scam, hingga tiket pesawat murah.</em></li>
+              <li>Brooke, J. (1996). SUS: A “quick and dirty” usability scale. Dalam P. W. Jordan dkk. (Ed.), <em>Usability evaluation in industry</em> (hlm. 189–194). Taylor &amp; Francis.</li>
+              <li>Brown, T. (2008). Design thinking. <em>Harvard Business Review</em>, 86(6), 84–92.</li>
+              <li>Compass IT Compliance. (t.t.). <em>How effective is Truecaller at protecting you from scams?</em> https://compassitc.com/blog/how-effective-is-truecaller-at-protecting-you-from-scams</li>
+              <li>Detik Finance. (2026a, 29 Juni). <em>OJK bongkar modus tipu-tipu nasabah hingga bobol rekening.</em></li>
+              <li>Detik Finance. (2026b, 6 Juli). <em>Rp 9,3 triliun uang warga RI raib karena scam, yang selamat cuma 7%.</em></li>
+              <li>detikInet. (2025). <em>Menkomdigi ungkap masyarakat RI makin melek digital, ini indikatornya.</em></li>
+              <li>Fortune Indonesia. (2026, November). <em>Kerugian penipuan digital capai Rp104 triliun [Laporan State of Scams in Indonesia 2026, Global Anti-Scam Alliance].</em></li>
+              <li>Getverify LDA. (2026). <em>Getcontact: Caller ID &amp; Spam Blocker</em> [App Store]. https://apps.apple.com/us/app/id1010631459</li>
+              <li>Gizmodo. (2026a, 23 September). <em>HangUp: A spam call blocker.</em> / (2026b). <em>Whoscall.</em></li>
+              <li>Gogolook. (2026). <em>Whoscall: Safer Together</em> [App Store]. https://apps.apple.com/us/app/id929968679</li>
+              <li>GoodStats. (2025). <em>IMDI 2025 naik, tapi kenapa skor literasi digital masyarakat Indonesia malah turun?</em></li>
+              <li>Hasso Plattner Institute of Design at Stanford. (2010). <em>An introduction to design thinking: Process guide.</em> Stanford University.</li>
+              <li>HousingWire. (2026, 13 April). <em>Cybercrime against seniors is surging, with $7.75B reportedly lost in 2025.</em></li>
+              <li>JPNN. (2026). <em>Jawa Barat tertinggi kasus scam di Indonesia, 3 modus ini paling banyak.</em></li>
+              <li>Katadata. (2025, 21 November). <em>Komdigi gandeng Tiktok hingga Muslimat NU gencarkan literasi digital.</em> / (2026, 30 Juni). <em>Korban scam tak tahu harus lapor ke mana? Kenali layanan IASC.</em></li>
+              <li>Kementerian Komunikasi dan Digital. (2025, 2 Oktober). <em>IMDI 2025 naik ke 44,53, Indonesia makin cakap digital.</em></li>
+              <li>Kontan. (2026, 22 Januari). <em>Hingga 14 Januari 2026, kerugian masyarakat akibat penipuan (scam) Rp 9,1 triliun.</em></li>
+              <li>Mai, K. T., Bray, S., Davies, T., &amp; Griffin, L. D. (2023). Warning: Humans cannot reliably detect speech deepfakes. <em>PLOS ONE</em>, 18(8), e0285333.</li>
+              <li>McAfee. (2023). <em>The artificial impostor: How AI voice cloning scams are targeting consumers.</em></li>
+              <li>Nielsen, J. (1994). Enhancing the explanatory power of usability heuristics. <em>CHI 1994</em> (hlm. 152–158). / (2000). <em>Why you only need to test with 5 users.</em></li>
+              <li>Republik Indonesia. (2022). <em>Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi.</em></li>
+              <li>W3C. (2023). <em>Web Content Accessibility Guidelines (WCAG) 2.2.</em></li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
