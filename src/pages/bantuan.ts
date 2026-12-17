@@ -1,6 +1,7 @@
 import './bantuan.css';
 import { cikoSvg } from '../ciko/mascot';
-import { FAQS, LAPOR_STEPS, QUIZ } from '../data';
+import { communityCards } from '../components/sections';
+import { FAQS, LAPOR_STEPS } from '../data';
 import { icons } from '../icons';
 import { toast } from '../ui';
 import { cardHead, pageHero, type Page } from './shared';
@@ -187,20 +188,7 @@ const markup = (): string => `
   </section>
 
   <h2 class="subhead">Belajar singkat bersama keluarga</h2>
-  <div class="duo">
-    <article class="card tone-teal big">
-      <span class="eyebrow">${icons.book(18)} Uji Kewaspadaan</span>
-      <h3>Kenali polanya, latih instingmu.</h3>
-      <p>${QUIZ.length} skenario simulasi aman (telepon dan pesan palsu) supaya keluarga terbiasa sebelum kejadian sungguhan.</p>
-      <button class="card-link as-btn" type="button" data-open="quiz">Mulai latihan ${icons.arrowUpRight(16)}</button>
-    </article>
-    <article class="card tone-sand big">
-      <span class="eyebrow">${icons.key(18)} Sandi Keluarga</span>
-      <h3>Lima tips memilih sandi.</h3>
-      <p>Pilih hal yang hanya diketahui keluarga, sepakati langsung, dan ganti berkala.</p>
-      <button class="card-link as-btn" type="button" data-open="sandi">Baca tipsnya ${icons.arrowUpRight(16)}</button>
-    </article>
-  </div>
+  ${communityCards()}
 
   <h2 class="subhead">Pertanyaan yang sering muncul</h2>
   <div class="faq faq-page">
